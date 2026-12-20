@@ -1,0 +1,14 @@
+{
+  "id": "019b0000-0000-7000-8000-000000000001",
+  "type": "agn.travel.journey.updated",
+  "source": "provider:sandbox:transport",
+  "correlationId": "journey-0001",
+  "timestamp": "2026-12-20T00:00:00Z",
+  "schemaVersion": "1.0.0",
+  "data": {
+    "journeyId": "journey-0001",
+    "status": "estimated"
+  },
+  "consentReference": "consent-0001",
+  "providerReferences": ["provider:booking:ABC123"]
+}

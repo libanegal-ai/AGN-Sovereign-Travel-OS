@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info:
+  title: AGN Mock API Gateway
+  version: 0.1.0
+  description: Proposed sandbox contract for the AGN UTP gateway.
+paths:
+  /health:
+    get:
+      summary: Check gateway availability
+      responses:
+        "200":
+          description: Gateway is available
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+  /v1/utp/messages:
+    post:
+      summary: Submit an UTP envelope to the mock gateway
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "schemas/message-envelope.schema.json"
+      responses:
+        "202":
+          description: Message accepted for processing
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status]
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [accepted, blocked]
+        "400":
+          description: Invalid or incomplete envelope
