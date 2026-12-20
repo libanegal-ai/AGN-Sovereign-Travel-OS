@@ -23,7 +23,10 @@
 | Sandbox API and dashboard | IMPLEMENTED | `services/gateway/main.py` |
 | Sandbox Docker deployment | IMPLEMENTED | `Dockerfile`, `docker-compose.yml` |
 | Sandbox API test suite | IMPLEMENTED | `tests/test_gateway.py` |
-| Identity and consent foundation | PROPOSED | Repository architecture only |
+| Persistent SQLite sandbox state | IMPLEMENTED | `Store` and Docker volume |
+| Consent grant and revocation records | IMPLEMENTED | `/v1/consents` endpoints |
+| Hash-linked audit evidence | IMPLEMENTED | `/v1/audit` and `store.verify_audit_chain()` |
+| Sandbox bearer authorization | IMPLEMENTED | `AGN_SANDBOX_TOKEN` environment variable |
 | Provider integrations | PROPOSED | No provider access or acceptance evidence |
 
 No item may advance without traceable evidence. Mock behaviour is not proof of production provider connectivity.

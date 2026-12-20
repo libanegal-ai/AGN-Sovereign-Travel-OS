@@ -62,3 +62,21 @@ def test_invalid_utp_message_rejected():
         },
     )
     assert response.status_code == 422
+
+
+def test_consent_and_hash_chain():
+    consent = client.post(
+        "/v1/consents",
+        json={
+            "subject": "sandbox-traveller",
+            "scope": "journey.read",
+            "evidence": "Explicit sandbox consent recorded",
+        },
+    )
+    assert consent.status_code == 201
+    assert consent.json()["status"] == "active"
+
+    audit = client.get("/v1/audit")
+    assert audit.status_code == 200
+    assert audit.json()["chainValid"] is True
+    assert audit.json()["count"] >= 1

@@ -5,3 +5,9 @@ services:
       - "8000:8000"
     environment:
       AGN_ENVIRONMENT: sandbox
+      AGN_DB_PATH: /data/agn-sandbox.db
+    volumes:
+      - agn-data:/data
+
+volumes:
+  agn-data:

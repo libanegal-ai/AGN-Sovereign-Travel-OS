@@ -1,11 +1,15 @@
 import re
 import uuid
+import json
+import os
 from datetime import datetime, timezone
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
+
+from .store import Store, utc_now
 
 app = FastAPI(
     title="AGN Mock UTP Gateway",
@@ -13,8 +17,7 @@ app = FastAPI(
     description="Sandbox gateway for AGN interoperability and evidence workflows.",
 )
 
-messages: dict[str, dict] = {}
-journeys: dict[str, dict] = {}
+store = Store()
 
 
 class UTPEnvelope(BaseModel):
@@ -61,13 +64,26 @@ class JourneyAction(BaseModel):
     evidence: str = Field(min_length=1)
 
 
+class ConsentCreate(BaseModel):
+    subject: str = Field(min_length=1)
+    scope: str = Field(min_length=1)
+    evidence: str = Field(min_length=1)
+
+
+def require_sandbox_authorization(authorization: str | None = Header(default=None)):
+    required = os.getenv("AGN_SANDBOX_TOKEN")
+    if required and authorization != f"Bearer {required}":
+        raise HTTPException(status_code=401, detail="sandbox bearer token required")
+    return "sandbox-operator"
+
+
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "agn-mock-gateway", "time": datetime.now(timezone.utc).isoformat()}
 
 
 @app.post("/v1/utp/messages", status_code=202)
-def submit_message(envelope: UTPEnvelope):
+def submit_message(envelope: UTPEnvelope, actor: str = Depends(require_sandbox_authorization)):
     try:
         envelope.validate_timestamp()
     except ValueError as exc:
@@ -79,19 +95,27 @@ def submit_message(envelope: UTPEnvelope):
                 raise HTTPException(status_code=422, detail="providerReferences cannot contain empty values")
 
     record = envelope.model_dump()
-    record["receivedAt"] = datetime.now(timezone.utc).isoformat()
+    record["receivedAt"] = utc_now()
     record["status"] = "accepted"
-    messages[envelope.id] = record
+    with store.lock, store.connect() as connection:
+        connection.execute(
+            "INSERT OR REPLACE INTO utp_messages (id, envelope_json, status, received_at) VALUES (?, ?, ?, ?)",
+            (envelope.id, json.dumps(record), "accepted", record["receivedAt"]),
+        )
+    store.add_audit("submit", "utp_message", envelope.id, "UTP envelope accepted in sandbox", actor)
     return {"id": envelope.id, "status": "accepted"}
 
 
 @app.get("/v1/utp/messages")
 def list_messages():
-    return {"items": list(messages.values()), "count": len(messages)}
+    with store.connect() as connection:
+        rows = connection.execute("SELECT envelope_json FROM utp_messages ORDER BY received_at DESC").fetchall()
+    items = [json.loads(row["envelope_json"]) for row in rows]
+    return {"items": items, "count": len(items)}
 
 
 @app.post("/v1/journeys", status_code=201)
-def create_journey(payload: JourneyCreate):
+def create_journey(payload: JourneyCreate, actor: str = Depends(require_sandbox_authorization)):
     journey_id = str(uuid.uuid4())
     journey = {
         "id": journey_id,
@@ -104,34 +128,132 @@ def create_journey(payload: JourneyCreate):
             {
                 "status": "estimated",
                 "evidence": "Sandbox journey created",
-                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "timestamp": utc_now(),
             }
         ],
     }
-    journeys[journey_id] = journey
+    with store.lock, store.connect() as connection:
+        connection.execute(
+            """INSERT INTO journeys
+               (id, traveller_name, origin, destination, consent_reference, status, events_json, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                journey_id,
+                journey["travellerName"],
+                journey["origin"],
+                journey["destination"],
+                journey["consentReference"],
+                "estimated",
+                json.dumps(journey["events"]),
+                utc_now(),
+            ),
+        )
+    store.add_audit("create", "journey", journey_id, "Sandbox journey created", actor)
     return journey
 
 
 @app.get("/v1/journeys")
 def list_journeys():
-    return {"items": list(journeys.values()), "count": len(journeys)}
+    with store.connect() as connection:
+        rows = connection.execute("SELECT * FROM journeys ORDER BY updated_at DESC").fetchall()
+    items = []
+    for row in rows:
+        items.append({
+            "id": row["id"],
+            "travellerName": row["traveller_name"],
+            "origin": row["origin"],
+            "destination": row["destination"],
+            "consentReference": row["consent_reference"],
+            "status": row["status"],
+            "events": json.loads(row["events_json"]),
+        })
+    return {"items": items, "count": len(items)}
 
 
 @app.patch("/v1/journeys/{journey_id}")
-def update_journey(journey_id: str, action: JourneyAction):
-    if journey_id not in journeys:
+def update_journey(
+    journey_id: str,
+    action: JourneyAction,
+    actor: str = Depends(require_sandbox_authorization),
+):
+    with store.connect() as connection:
+        row = connection.execute("SELECT * FROM journeys WHERE id = ?", (journey_id,)).fetchone()
+    if not row:
         raise HTTPException(status_code=404, detail="journey not found")
 
-    journey = journeys[journey_id]
-    journey["status"] = action.status
-    journey["events"].append(
+    events = json.loads(row["events_json"])
+    events.append(
         {
             "status": action.status,
             "evidence": action.evidence,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": utc_now(),
         }
     )
+    with store.lock, store.connect() as connection:
+        connection.execute(
+            "UPDATE journeys SET status = ?, events_json = ?, updated_at = ? WHERE id = ?",
+            (action.status, json.dumps(events), utc_now(), journey_id),
+        )
+    store.add_audit("transition", "journey", journey_id, action.evidence, actor)
+    journey = {
+        "id": row["id"],
+        "travellerName": row["traveller_name"],
+        "origin": row["origin"],
+        "destination": row["destination"],
+        "consentReference": row["consent_reference"],
+        "status": action.status,
+        "events": events,
+    }
     return journey
+
+
+@app.post("/v1/consents", status_code=201)
+def create_consent(payload: ConsentCreate, actor: str = Depends(require_sandbox_authorization)):
+    consent_id = str(uuid.uuid4())
+    created_at = utc_now()
+    with store.lock, store.connect() as connection:
+        connection.execute(
+            """INSERT INTO consents
+               (id, subject, scope, status, evidence, created_at, revoked_at)
+               VALUES (?, ?, ?, ?, ?, ?, NULL)""",
+            (consent_id, payload.subject, payload.scope, "active", payload.evidence, created_at),
+        )
+    store.add_audit("grant", "consent", consent_id, payload.evidence, actor)
+    return {
+        "id": consent_id,
+        "subject": payload.subject,
+        "scope": payload.scope,
+        "status": "active",
+        "evidence": payload.evidence,
+        "createdAt": created_at,
+    }
+
+
+@app.post("/v1/consents/{consent_id}/revoke")
+def revoke_consent(consent_id: str, evidence: str, actor: str = Depends(require_sandbox_authorization)):
+    revoked_at = utc_now()
+    with store.lock, store.connect() as connection:
+        row = connection.execute("SELECT id FROM consents WHERE id = ?", (consent_id,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="consent not found")
+        connection.execute(
+            "UPDATE consents SET status = 'revoked', revoked_at = ? WHERE id = ?",
+            (revoked_at, consent_id),
+        )
+    store.add_audit("revoke", "consent", consent_id, evidence, actor)
+    return {"id": consent_id, "status": "revoked", "revokedAt": revoked_at}
+
+
+@app.get("/v1/audit")
+def list_audit():
+    with store.connect() as connection:
+        rows = connection.execute("SELECT * FROM audit_events ORDER BY sequence ASC").fetchall()
+    items = [dict(row) for row in rows]
+    return {
+        "items": items,
+        "count": len(items),
+        "chainValid": store.verify_audit_chain(),
+    }
 
 
 @app.get("/", response_class=HTMLResponse)

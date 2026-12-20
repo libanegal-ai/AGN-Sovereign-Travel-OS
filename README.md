@@ -453,6 +453,13 @@ uvicorn services.gateway.main:app --reload
 
 Open `http://localhost:8000` for the dashboard and `http://localhost:8000/docs` for the interactive API documentation.
 
+The sandbox now persists journeys, UTP messages, consent records, and hash-linked audit events in SQLite. Set `AGN_SANDBOX_TOKEN` to require a bearer token:
+
+```bash
+AGN_SANDBOX_TOKEN=sandbox-secret uvicorn services.gateway.main:app --reload
+curl -H "Authorization: Bearer sandbox-secret" http://localhost:8000/v1/journeys
+```
+
 Run with Docker:
 
 ```bash
