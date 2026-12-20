@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 import jwt
 
 from .store import Store, utc_now
+from ..crypto.pqc import mlkem_status, mlkem_demo
 
 app = FastAPI(
     title="AGN Mock UTP Gateway",
@@ -106,6 +107,24 @@ def require_sandbox_authorization(authorization: str | None = Header(default=Non
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "agn-mock-gateway", "time": datetime.now(timezone.utc).isoformat()}
+
+
+@app.get("/v1/crypto/pqc/status")
+def pqc_status():
+    return mlkem_status().__dict__
+
+
+@app.post("/v1/crypto/pqc/demo")
+def pqc_demo(actor: str = Depends(require_sandbox_authorization)):
+    result = mlkem_demo()
+    store.add_audit(
+        "pqc_demo",
+        "crypto",
+        "ML-KEM-768",
+        result.detail or "PQC demonstration executed",
+        actor,
+    )
+    return result.__dict__
 
 
 @app.get("/.well-known/openid-configuration")

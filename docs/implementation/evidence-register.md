@@ -28,6 +28,7 @@
 | Hash-linked audit evidence | IMPLEMENTED | `/v1/audit` and `store.verify_audit_chain()` |
 | Sandbox bearer authorization | IMPLEMENTED | `AGN_SANDBOX_TOKEN` environment variable |
 | Mock OIDC client-credentials issuer | IMPLEMENTED | `/.well-known/openid-configuration` and `/v1/identity/token` |
+| Post-quantum KEM module | IN_PROGRESS | `services/crypto/pqc.py`; native liboqs runtime is optional |
 | Provider integrations | PROPOSED | No provider access or acceptance evidence |
 
 No item may advance without traceable evidence. Mock behaviour is not proof of production provider connectivity.

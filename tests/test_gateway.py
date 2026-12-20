@@ -105,3 +105,11 @@ def test_oidc_client_credentials_token():
         },
     )
     assert journey.status_code == 201
+
+
+def test_pqc_status_is_explicit():
+    response = client.get("/v1/crypto/pqc/status")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["algorithm"] == "ML-KEM-768"
+    assert isinstance(body["enabled"], bool)
