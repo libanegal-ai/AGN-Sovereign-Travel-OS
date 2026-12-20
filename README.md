@@ -6,6 +6,8 @@
 
 **REPLACE NOTHING. CONNECT EVERYTHING. INTELLIGENCE EVERYWHERE.**
 
+**Developed and maintained by Axis Ledger Lab Ltd, United Kingdom**
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Project Status](https://img.shields.io/badge/status-proposed-orange.svg)](#development-status)
 [![Protocol](https://img.shields.io/badge/protocol-UTP%20proposed-blue.svg)](#universal-travel-protocol-utp)
@@ -36,6 +38,7 @@
 - [Security](#security)
 - [Roadmap](#roadmap)
 - [License](#license)
+- [Project Developer](#project-developer)
 - [Governance and Project Links](#governance-and-project-links)
 
 ## Overview
@@ -525,6 +528,14 @@ This roadmap describes proposed work and is not a commitment, launch date, or gu
 AGN is released under the [MIT License](LICENSE).
 
 Third-party names, standards, trademarks, and specifications remain the property of their respective owners. Inclusion in this README does not imply endorsement, partnership, or formal adoption.
+
+## Project Developer
+
+**Axis Ledger Lab Ltd**
+
+United Kingdom
+
+Axis Ledger Lab Ltd develops and maintains the AGN 11.0 engineering baseline and project documentation. Provider relationships, standards participation, regulatory authorisation, and commercial integrations remain subject to separate agreements and evidence.
 
 ## Governance and Project Links
 
