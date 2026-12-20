@@ -415,7 +415,7 @@ AGN-Sovereign-Travel-OS/
 ├── CHANGELOG.md
 ├── docs/
 │   └── implementation/
-│       ├── github-master-engineering-blueplate.md
+│       ├── github-master-engineering-blueprint.md
 │       └── 90-day-plan.md
 ├── protocol/
 │   └── agn-utp/
