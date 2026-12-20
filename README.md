@@ -442,6 +442,23 @@ The structure above is the intended repository organisation. Directories and fil
 
 ## Getting Started
 
+### Run the sandbox locally
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn services.gateway.main:app --reload
+```
+
+Open `http://localhost:8000` for the dashboard and `http://localhost:8000/docs` for the interactive API documentation.
+
+Run with Docker:
+
+```bash
+docker compose up --build
+```
+
 > **The repository is currently an engineering baseline, not a production-ready application.** A hosted setup and validated starter command should be added when implementation exists.
 
 Before implementation work:

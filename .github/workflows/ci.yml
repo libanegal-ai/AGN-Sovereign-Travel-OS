@@ -20,4 +20,7 @@ jobs:
           python-version: "3.12"
 
       - name: Validate repository documentation and UTP examples
-        run: python tests/test_utp_schema.py
+        run: |
+          python tests/test_utp_schema.py
+          pip install -r requirements.txt
+          pytest -q

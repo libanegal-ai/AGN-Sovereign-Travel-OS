@@ -1,0 +1,64 @@
+from fastapi.testclient import TestClient
+
+from services.gateway.main import app
+
+client = TestClient(app)
+
+
+def test_health():
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+
+
+def test_complete_journey_workflow():
+    created = client.post(
+        "/v1/journeys",
+        json={
+            "travellerName": "Sandbox Traveller",
+            "origin": "London",
+            "destination": "Nairobi",
+            "consentReference": "consent-test-001",
+        },
+    )
+    assert created.status_code == 201
+    journey = created.json()
+
+    updated = client.patch(
+        f"/v1/journeys/{journey['id']}",
+        json={"status": "humanApproved", "evidence": "Human approval recorded in sandbox"},
+    )
+    assert updated.status_code == 200
+    assert updated.json()["status"] == "humanApproved"
+    assert updated.json()["events"][-1]["evidence"] == "Human approval recorded in sandbox"
+
+
+def test_utp_message_acceptance():
+    response = client.post(
+        "/v1/utp/messages",
+        json={
+            "id": "019b0000-0000-7000-8000-000000000002",
+            "type": "agn.travel.journey.updated",
+            "source": "provider:sandbox:transport",
+            "correlationId": "journey-test-002",
+            "timestamp": "2026-12-20T00:00:00Z",
+            "schemaVersion": "1.0.0",
+            "data": {"journeyId": "journey-test-002", "status": "estimated"},
+            "consentReference": "consent-test-002",
+            "providerReferences": ["provider:booking:TEST123"],
+        },
+    )
+    assert response.status_code == 202
+    assert response.json()["status"] == "accepted"
+
+
+def test_invalid_utp_message_rejected():
+    response = client.post(
+        "/v1/utp/messages",
+        json={
+            "id": "missing",
+            "schemaVersion": "latest",
+            "data": [],
+        },
+    )
+    assert response.status_code == 422

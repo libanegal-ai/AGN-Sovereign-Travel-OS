@@ -19,7 +19,10 @@
 | UTP envelope schema | PROPOSED | `protocol/agn-utp/schemas/message-envelope.schema.json` |
 | UTP structural conformance test | IMPLEMENTED | `tests/test_utp_schema.py` |
 | CI validation workflow | IMPLEMENTED | `.github/workflows/ci.yml` |
-| Mock OpenAPI gateway contract | PROPOSED | `protocol/agn-utp/openapi.yaml` |
+| Mock OpenAPI gateway contract | IMPLEMENTED | `protocol/agn-utp/openapi.yaml` |
+| Sandbox API and dashboard | IMPLEMENTED | `services/gateway/main.py` |
+| Sandbox Docker deployment | IMPLEMENTED | `Dockerfile`, `docker-compose.yml` |
+| Sandbox API test suite | IMPLEMENTED | `tests/test_gateway.py` |
 | Identity and consent foundation | PROPOSED | Repository architecture only |
 | Provider integrations | PROPOSED | No provider access or acceptance evidence |
 

@@ -1,0 +1,7 @@
+services:
+  agn-gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      AGN_ENVIRONMENT: sandbox
