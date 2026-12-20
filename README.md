@@ -1,10 +1,46 @@
+<div align="center">
+
 # AGN 11.0
 
-## The Universal Interoperability, Intelligence & Orchestration Layer for Global Travel
+### The Universal Interoperability, Intelligence & Orchestration Layer for Global Travel
 
-### REPLACE NOTHING. CONNECT EVERYTHING. INTELLIGENCE EVERYWHERE.
+**REPLACE NOTHING. CONNECT EVERYTHING. INTELLIGENCE EVERYWHERE.**
 
-AGN is a proposed universal travel technology infrastructure layer designed to connect existing travel systems, unify authorised data, deliver cross-platform intelligence, and orchestrate approved workflows across the global travel ecosystem.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Project Status](https://img.shields.io/badge/status-proposed-orange.svg)](#development-status)
+[![Protocol](https://img.shields.io/badge/protocol-UTP%20proposed-blue.svg)](#universal-travel-protocol-utp)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+</div>
+
+> **Repository status:** AGN is a proposed engineering architecture and specification baseline. The Universal Travel Protocol (UTP) is an AGN proposal, not an adopted international standard. Planned modules, directories, mock integrations, and diagrams must not be interpreted as production functionality.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Vision](#vision)
+- [Core Principles](#core-principles)
+- [Infrastructure Model](#the-agn-infrastructure-model)
+- [Universal Travel Protocol](#universal-travel-protocol-utp)
+- [Global Infrastructure Capabilities](#global-infrastructure-capabilities)
+- [AI and Intelligence Ecosystem](#ai-and-intelligence-ecosystem)
+- [Product Ecosystem](#product-ecosystem)
+- [Universal Journey Intelligence](#universal-journey-intelligence)
+- [Security, Trust and Governance](#security-trust-and-governance)
+- [Technology Architecture](#technology-architecture)
+- [Development Status](#development-status)
+- [Implementation Roadmap](#accelerated-90-day-implementation-target)
+- [Repository Structure](#repository-structure)
+- [Getting Started](#getting-started)
+- [Contributing](#contributing)
+- [Security](#security)
+- [Roadmap](#roadmap)
+- [License](#license)
+- [Governance and Project Links](#governance-and-project-links)
+
+## Overview
+
+**Aegis Global Nomad (AGN)** is a proposed universal travel technology infrastructure layer designed to connect existing travel systems, unify authorised data, deliver cross-platform intelligence, and orchestrate approved workflows across the global travel ecosystem.
 
 AGN is built around one fundamental principle:
 
@@ -12,17 +48,26 @@ AGN is built around one fundamental principle:
 
 AGN is designed to work alongside existing airlines, Global Distribution Systems (GDS), hotels, airports, rail operators, ground transportation providers, travel agencies, payment networks, insurance providers, tourism organisations, and government systems.
 
-It does not seek to replace these providers. It connects them through interoperable infrastructure while preserving their ownership, authority, and operational control.
+AGN does not seek to replace these providers. It connects them through interoperable infrastructure while preserving provider ownership, authority, and operational control.
 
----
+## Vision
 
-## 1. Vision
-
-To establish a universal intelligence and interoperability infrastructure for the global travel ecosystem.
+Establish a universal intelligence and interoperability infrastructure for the global travel ecosystem.
 
 AGN aims to make travel systems more connected, intelligent, coordinated, transparent, and responsive through a shared technical layer.
 
-## 2. The AGN Infrastructure Model
+## Core Principles
+
+- **Interoperability over replacement:** integrate existing systems instead of assuming control of them.
+- **Authorisation and consent:** exchange data only within approved permissions and applicable policies.
+- **Provider authority:** preserve provider identifiers, provenance, inventory ownership, and confirmation responsibility.
+- **Evidence-based status:** distinguish estimates, recommendations, submissions, approvals, provider confirmations, executions, and blocks.
+- **Human control:** require human approval for consequential or sensitive actions where necessary.
+- **Security by design:** minimise data, restrict access, record audit evidence, and reconcile transactions.
+- **Verifiable implementation:** code exists and is considered implemented only after it passes defined component tests.
+- **Standards alignment:** complement, rather than replace, established travel, identity, data, and security standards.
+
+## The AGN Infrastructure Model
 
 AGN is organised around three interconnected pillars.
 
@@ -33,6 +78,7 @@ AGN is organised around three interconnected pillars.
 Connects travel platforms, suppliers, services, and institutional systems.
 
 Core capabilities:
+
 - Universal Travel Protocol (UTP)
 - Universal API Gateway
 - Integration Adapter Engine
@@ -48,6 +94,7 @@ Core capabilities:
 Transforms authorised travel data into contextual intelligence and decision support.
 
 Core capabilities:
+
 - Universal Journey Graph
 - Global Supplier Graph
 - Travel Trust Graph
@@ -65,6 +112,7 @@ Core capabilities:
 Coordinates authorised workflows across connected providers and services.
 
 Core capabilities:
+
 - Transaction Orchestrator
 - Booking Workflow Coordination
 - Cancellation and Refund Coordination
@@ -74,15 +122,14 @@ Core capabilities:
 - Human Approval Workflows
 - Evidence and Transaction Reconciliation
 
----
+## Universal Travel Protocol (UTP)
 
-## 3. Universal Travel Protocol (UTP)
-
-AGN introduces the proposed **Universal Travel Protocol (UTP)** as its common interoperability specification.
+AGN introduces the proposed **Universal Travel Protocol (UTP)** as a common interoperability specification.
 
 UTP is designed to provide a consistent way for connected systems to exchange structured travel information and events.
 
-Its proposed capabilities include:
+Proposed capabilities:
+
 - Standardised message envelopes
 - Canonical travel resource models
 - Provider identity preservation
@@ -93,22 +140,22 @@ Its proposed capabilities include:
 - Error handling and reconciliation
 - Secure system-to-system communication
 
-UTP is an AGN-proposed protocol. It is not currently represented as an adopted international industry standard.
+**UTP is an AGN proposal. It is not currently an adopted international industry standard.**
 
 AGN is intended to complement existing standards and interfaces, including:
+
 - IATA NDC
 - IATA ONE Order
 - OpenTravel
 - GTFS and GTFS Realtime
 - REST APIs
 - Webhooks
-- OAuth 2.1 and OpenID Connect
+- OAuth 2.1
+- OpenID Connect
 
-Actual interoperability depends on provider implementations, technical access, permissions, and applicable commercial agreements.
+Actual interoperability depends on provider implementations, technical access, permissions, commercial agreements, regulatory obligations, and acceptance testing.
 
----
-
-## 4. Global Infrastructure Capabilities
+## Global Infrastructure Capabilities
 
 The proposed AGN engineering baseline includes 15 primary infrastructure capabilities:
 
@@ -130,9 +177,7 @@ The proposed AGN engineering baseline includes 15 primary infrastructure capabil
 
 These capabilities form the foundation for a connected travel technology ecosystem.
 
----
-
-## 5. AI Intelligence Ecosystem
+## AI and Intelligence Ecosystem
 
 The proposed platform scope includes:
 
@@ -146,11 +191,12 @@ The proposed platform scope includes:
 | Intelligence Graphs | 3 |
 | Initial AI Skills | 40 |
 
-These figures describe the intended engineering scope, not verified implementation or production availability.
+These figures describe intended engineering scope, not verified implementation or production availability.
 
 ### AI Intelligence Engines
 
 The planned engines cover areas such as:
+
 - Journey Intelligence
 - Travel Search Intelligence
 - Flight Intelligence
@@ -169,6 +215,7 @@ The planned engines cover areas such as:
 ### AI Agent Network
 
 The proposed agents support:
+
 - Travel data collection
 - Data quality management
 - Journey coordination
@@ -184,9 +231,7 @@ The proposed agents support:
 
 Agents operate within defined permissions and policies. Consequential transactions require appropriate authorisation and, where necessary, human approval.
 
----
-
-## 6. AGN AI Skills Ecosystem
+## AGN AI Skills Ecosystem
 
 AGN proposes an initial ecosystem of 40 executable AI Skills across eight categories:
 
@@ -200,6 +245,7 @@ AGN proposes an initial ecosystem of 40 executable AI Skills across eight catego
 8. Enterprise Travel
 
 Each Skill is intended to have:
+
 - A defined purpose and capability
 - Versioned specifications
 - Input and output schemas
@@ -209,11 +255,9 @@ Each Skill is intended to have:
 - Automated tests
 - Audit and execution records
 
-AGN Skills are intended to be reusable capabilities that can operate through approved integrations rather than isolated conversational prompts.
+AGN Skills are intended to be reusable capabilities operating through approved integrations rather than isolated conversational prompts.
 
----
-
-## 7. Product Ecosystem
+## Product Ecosystem
 
 The proposed 16 product surfaces include:
 
@@ -236,13 +280,12 @@ The proposed 16 product surfaces include:
 
 Each surface is intended to serve a different participant in the travel ecosystem while sharing common infrastructure.
 
----
-
-## 8. Universal Journey Intelligence
+## Universal Journey Intelligence
 
 The Universal Journey Graph is intended to connect relevant journey information across authorised systems.
 
 It can represent:
+
 - Travellers and authorised identities
 - Journey itineraries
 - Flights and other transport segments
@@ -256,13 +299,12 @@ It can represent:
 
 The graph preserves source provenance and provider identifiers. It does not assume that every provider shares data or that all journey information is universally accessible.
 
----
-
-## 9. Security, Trust and Governance
+## Security, Trust and Governance
 
 Security and governance are foundational requirements.
 
 Proposed controls include:
+
 - OAuth 2.1 and OpenID Connect
 - Role-based and attribute-based access control
 - Least-privilege permissions
@@ -277,17 +319,17 @@ Proposed controls include:
 - AI output traceability
 - Transaction reconciliation
 
-AGN will distinguish between estimated, predicted, recommended, submitted, provider-confirmed, human-approved, executed, and blocked outcomes.
+AGN distinguishes between estimated, predicted, recommended, submitted, provider-confirmed, human-approved, executed, and blocked outcomes.
 
 A submitted booking or refund request must never be represented as confirmed until the relevant provider confirms it.
 
-AGN's compliance approach will be assessed against applicable legal and regulatory requirements, including UK GDPR, the Data Protection Act 2018, and EU GDPR where applicable. Regulated services must be delivered through appropriately authorised entities or partners.
+The compliance approach must be assessed against applicable legal and regulatory requirements, including UK GDPR, the Data Protection Act 2018, and EU GDPR where applicable. Regulated services must be delivered through appropriately authorised entities or partners.
 
----
+No implementation in this repository should be treated as regulatory approval, production certification, or evidence of provider authorisation.
 
-## 10. Technology Architecture
+## Technology Architecture
 
-Proposed technology direction:
+The proposed technology direction is:
 
 | Layer | Candidate Technologies |
 |---|---|
@@ -310,42 +352,7 @@ Proposed technology direction:
 
 Final technology choices are subject to engineering, security, cost, and operational validation.
 
----
-
-## 11. Accelerated 90-Day Implementation Target
-
-### Phase 1 — Foundation (Days 1–30)
-- Architecture and engineering specifications
-- UTP initial specification
-- Canonical data schemas
-- API gateway foundation
-- Identity and consent foundation
-- Development infrastructure
-- CI/CD pipeline
-
-### Phase 2 — Core Intelligence (Days 31–60)
-- Core service foundations
-- Event processing
-- Graph infrastructure
-- AI agent runtime
-- Skills framework
-- Initial intelligence engines
-- Mock and sandbox integrations
-
-### Phase 3 — Integration and Validation (Days 61–90)
-- End-to-end workflows
-- Adapter integration tests
-- UTP conformance tests
-- Security and resilience testing
-- Performance evaluation
-- Operational readiness review
-- Release candidate
-
-**Important:** The 90-day period is an accelerated engineering target, not a guarantee of a fully operational global travel network. Production integrations depend on provider access, API availability, permissions, contracts, testing, and acceptance.
-
----
-
-## 12. Development Status and Evidence
+## Development Status
 
 AGN uses explicit implementation states:
 
@@ -358,67 +365,64 @@ AGN uses explicit implementation states:
 | ACCEPTED | Acceptance criteria and evidence recorded |
 | PROVIDER_CONFIRMED | An authoritative provider confirmation exists for a specific transaction or event |
 
-A planned module, repository directory, mock API, or demonstration is not proof of production functionality.
+A planned module, repository directory, mock API, demonstration, or architecture diagram is not proof of production functionality.
 
----
+**Current repository status:** Proposed engineering baseline, subject to implementation, testing, and validation.
 
-## 13. Strategic Positioning
+## Accelerated 90-Day Implementation Target
 
-AGN is designed as an interoperability and orchestration layer rather than another isolated travel marketplace or booking application.
+### Phase 1 — Foundation (Days 1–30)
 
-Its intended value is to:
-- Reduce fragmentation between travel systems
-- Simplify authorised system integrations
-- Improve cross-provider journey visibility
-- Coordinate workflows across independent services
-- Provide contextual travel intelligence
-- Support developers through reusable APIs and Skills
-- Improve evidence, traceability, and operational coordination
+- Architecture and engineering specifications
+- UTP initial specification
+- Canonical data schemas
+- API gateway foundation
+- Identity and consent foundation
+- Development infrastructure
+- CI/CD pipeline
 
-AGN complements the existing travel ecosystem. It does not assume ownership of provider systems, customer data, inventory, or transaction decisions.
+### Phase 2 — Core Intelligence (Days 31–60)
 
----
+- Core service foundations
+- Event processing
+- Graph infrastructure
+- AI agent runtime
+- Skills framework
+- Initial intelligence engines
+- Mock and sandbox integrations
 
-## 14. Project Status
+### Phase 3 — Integration and Validation (Days 61–90)
 
-**Project:** AGN 11.0
+- End-to-end workflows
+- Adapter integration tests
+- UTP conformance tests
+- Security and resilience testing
+- Performance evaluation
+- Operational readiness review
+- Release candidate
 
-**Category:** Travel Technology Infrastructure · AI · Interoperability · Orchestration
+**Important:** The 90-day period is an accelerated engineering target, not a guarantee of a fully operational global travel network. Production integrations depend on provider access, API availability, permissions, contracts, testing, acceptance, and applicable regulation.
 
-**Protocol:** Proposed Universal Travel Protocol (UTP)
-
-**Architecture:** Proposed 12-layer infrastructure baseline
-
-**Development Target:** Accelerated 90-day programme
-
-**Status:** Proposed Engineering Baseline — Subject to Implementation, Testing and Validation
-
----
-
-## 15. Repository Structure
+## Repository Structure
 
 ```text
 AGN-Sovereign-Travel-OS/
-│
 ├── README.md
 ├── LICENSE
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 ├── ROADMAP.md
 ├── CHANGELOG.md
-│
 ├── docs/
 │   └── implementation/
-│       ├── github-master-engineering-blueprint.md
+│       ├── github-master-engineering-blueplate.md
 │       └── 90-day-plan.md
-│
 ├── protocol/
 │   └── agn-utp/
 │       ├── specification/
 │       │   └── UTP-SPECIFICATION.md
 │       └── schemas/
 │           └── message-envelope.schema.json
-│
 ├── services/
 ├── agents/
 ├── engines/
@@ -430,9 +434,106 @@ AGN-Sovereign-Travel-OS/
 └── tests/
 ```
 
-This is the intended repository structure; directories and files become implementation evidence only when code, tests, and acceptance records exist.
+The structure above is the intended repository organisation. Directories and files become implementation evidence only when code, tests, schemas, documentation, and acceptance records exist.
 
----
+## Getting Started
+
+> **The repository is currently an engineering baseline, not a production-ready application.** A hosted setup and validated starter command should be added when implementation exists.
+
+Before implementation work:
+
+1. Read the architecture and proposed protocol specifications.
+2. Identify the relevant implementation status before relying on a component.
+3. Review applicable provider terms, security obligations, and legal requirements.
+4. Use mock or sandbox systems for development.
+5. Do not submit consequential travel actions in test environments without explicit authorisation.
+6. Add automated tests and evidence for every implemented capability.
+
+Example contribution workflow:
+
+```bash
+git clone https://github.com/libanegal-ai/AGN-Sovereign-Travel-OS.git
+cd AGN-Sovereign-Travel-OS
+git switch -c feature/your-change
+```
+
+Additional setup instructions, build commands, test commands, and deployment procedures should be documented alongside each implemented service.
+
+## Contributing
+
+Contributions are welcome in the following areas:
+
+- Architecture and protocol specifications
+- Canonical schemas and validation
+- Adapter architecture and provider contracts
+- Identity, consent, security, and audit controls
+- Travel graph and event intelligence models
+- Test suites, conformance criteria, and evidence
+- Documentation and accessibility
+- Mock and sandbox integrations
+
+Before submitting a change:
+
+- Follow the repository's contribution guidance where available.
+- Keep proposed and implemented claims separate.
+- Include tests and traceable acceptance criteria for implementation changes.
+- Document external dependencies and provider assumptions.
+- Never commit credentials, tokens, personal data, or provider secrets.
+- Use the implementation status model in public documentation.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) when created.
+
+## Security
+
+Report suspected vulnerabilities privately through the process documented in [SECURITY.md](SECURITY.md) when created.
+
+Do not disclose sensitive details in public issues, commits, pull requests, or sample data.
+
+Security work should cover:
+
+- Authentication and authorisation
+- Consent enforcement
+- Secret and key management
+- Cryptographic implementation review
+- Multi-tenant isolation
+- Replay protection
+- Audit and traceability
+- Supply-chain dependencies
+- AI-agent permission boundaries
+- Data minimisation and deletion
+- Backup, recovery, and resilience
+
+## Roadmap
+
+The first implementation priorities should be:
+
+- [ ] Publish and review the UTP specification
+- [ ] Define canonical data schemas and conformance tests
+- [ ] Implement a sandbox API gateway
+- [ ] Establish identity and consent foundations
+- [ ] Create provider-neutral mock adapters
+- [ ] Build the event and journey graph foundations
+- [ ] Implement agent permissions and audit boundaries
+- [ ] Establish CI/CD, test evidence, and release procedures
+- [ ] Run security and resilience assessments
+- [ ] Publish validated provider and partner integrations
+
+This roadmap describes proposed work and is not a commitment, launch date, or guarantee of provider availability.
+
+## License
+
+AGN is released under the [MIT License](LICENSE).
+
+Third-party names, standards, trademarks, and specifications remain the property of their respective owners. Inclusion in this README does not imply endorsement, partnership, or formal adoption.
+
+## Governance and Project Links
+
+- [Repository](https://github.com/libanegal-ai/AGN-Sovereign-Travel-OS)
+- [MIT License](LICENSE)
+- [Security Policy](SECURITY.md)
+- [Contributing Guidelines](CONTRIBUTING.md)
+- [Project Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
 
 ## The AGN Principle
 
