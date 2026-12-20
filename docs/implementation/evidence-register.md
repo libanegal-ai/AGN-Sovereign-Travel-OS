@@ -27,6 +27,7 @@
 | Consent grant and revocation records | IMPLEMENTED | `/v1/consents` endpoints |
 | Hash-linked audit evidence | IMPLEMENTED | `/v1/audit` and `store.verify_audit_chain()` |
 | Sandbox bearer authorization | IMPLEMENTED | `AGN_SANDBOX_TOKEN` environment variable |
+| Mock OIDC client-credentials issuer | IMPLEMENTED | `/.well-known/openid-configuration` and `/v1/identity/token` |
 | Provider integrations | PROPOSED | No provider access or acceptance evidence |
 
 No item may advance without traceable evidence. Mock behaviour is not proof of production provider connectivity.

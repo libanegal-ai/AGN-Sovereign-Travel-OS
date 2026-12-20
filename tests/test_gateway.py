@@ -80,3 +80,28 @@ def test_consent_and_hash_chain():
     assert audit.status_code == 200
     assert audit.json()["chainValid"] is True
     assert audit.json()["count"] >= 1
+
+
+def test_oidc_client_credentials_token():
+    token_response = client.post(
+        "/v1/identity/token",
+        json={
+            "grant_type": "client_credentials",
+            "client_id": "agn-demo-client",
+            "scope": "journey.write audit.read",
+        },
+    )
+    assert token_response.status_code == 200
+    token = token_response.json()["access_token"]
+
+    journey = client.post(
+        "/v1/journeys",
+        headers={"Authorization": f"Bearer {token}"},
+        json={
+            "travellerName": "OIDC Traveller",
+            "origin": "London",
+            "destination": "Tokyo",
+            "consentReference": "consent-oidc-001",
+        },
+    )
+    assert journey.status_code == 201

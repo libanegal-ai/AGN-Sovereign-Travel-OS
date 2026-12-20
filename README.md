@@ -460,6 +460,16 @@ AGN_SANDBOX_TOKEN=sandbox-secret uvicorn services.gateway.main:app --reload
 curl -H "Authorization: Bearer sandbox-secret" http://localhost:8000/v1/journeys
 ```
 
+Mock OIDC client-credentials tokens are also available:
+
+```bash
+curl -X POST http://localhost:8000/v1/identity/token \
+  -H "Content-Type: application/json" \
+  -d '{"grant_type":"client_credentials","client_id":"agn-demo-client","scope":"journey.read journey.write"}'
+```
+
+OIDC discovery is exposed at `/.well-known/openid-configuration`. This is a sandbox identity implementation, not a production identity provider.
+
 Run with Docker:
 
 ```bash

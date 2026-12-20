@@ -2,12 +2,13 @@ import re
 import uuid
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict, Field
+import jwt
 
 from .store import Store, utc_now
 
@@ -18,6 +19,8 @@ app = FastAPI(
 )
 
 store = Store()
+JWT_SECRET = os.getenv("AGN_JWT_SECRET", "agn-sandbox-development-secret")
+JWT_ISSUER = os.getenv("AGN_JWT_ISSUER", "agn-sandbox")
 
 
 class UTPEnvelope(BaseModel):
@@ -70,9 +73,32 @@ class ConsentCreate(BaseModel):
     evidence: str = Field(min_length=1)
 
 
+class TokenRequest(BaseModel):
+    grant_type: Literal["client_credentials"] = "client_credentials"
+    client_id: str = Field(min_length=1)
+    scope: str = "journey.read journey.write consent.write audit.read"
+
+
 def require_sandbox_authorization(authorization: str | None = Header(default=None)):
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.removeprefix("Bearer ")
+        try:
+            claims = jwt.decode(
+                token,
+                JWT_SECRET,
+                algorithms=["HS256"],
+                audience="agn-sandbox",
+                issuer=JWT_ISSUER,
+            )
+            subject = claims.get("sub")
+            if not subject:
+                raise HTTPException(status_code=401, detail="invalid token subject")
+            return subject
+        except jwt.InvalidTokenError as exc:
+            raise HTTPException(status_code=401, detail="invalid or expired sandbox token") from exc
+
     required = os.getenv("AGN_SANDBOX_TOKEN")
-    if required and authorization != f"Bearer {required}":
+    if required:
         raise HTTPException(status_code=401, detail="sandbox bearer token required")
     return "sandbox-operator"
 
@@ -80,6 +106,65 @@ def require_sandbox_authorization(authorization: str | None = Header(default=Non
 @app.get("/health")
 def health():
     return {"status": "ok", "service": "agn-mock-gateway", "time": datetime.now(timezone.utc).isoformat()}
+
+
+@app.get("/.well-known/openid-configuration")
+def oidc_configuration():
+    return {
+        "issuer": JWT_ISSUER,
+        "token_endpoint": "/v1/identity/token",
+        "jwks_uri": "/v1/identity/jwks",
+        "grant_types_supported": ["client_credentials"],
+        "scopes_supported": [
+            "journey.read",
+            "journey.write",
+            "consent.write",
+            "audit.read",
+        ],
+        "token_endpoint_auth_methods_supported": ["client_secret_post"],
+    }
+
+
+@app.post("/v1/identity/token")
+def issue_sandbox_token(request: TokenRequest):
+    now = datetime.now(timezone.utc)
+    scopes = sorted(set(request.scope.split()))
+    claims = {
+        "iss": JWT_ISSUER,
+        "aud": "agn-sandbox",
+        "sub": request.client_id,
+        "iat": now,
+        "exp": now + timedelta(minutes=30),
+        "scope": " ".join(scopes),
+    }
+    token = jwt.encode(claims, JWT_SECRET, algorithm="HS256")
+    store.add_audit(
+        "issue_token",
+        "identity",
+        request.client_id,
+        "Sandbox OIDC client_credentials token issued",
+        request.client_id,
+    )
+    return {
+        "access_token": token,
+        "token_type": "Bearer",
+        "expires_in": 1800,
+        "scope": " ".join(scopes),
+    }
+
+
+@app.get("/v1/identity/jwks")
+def sandbox_jwks():
+    return {
+        "keys": [
+            {
+                "kty": "oct",
+                "kid": "agn-sandbox-hs256",
+                "alg": "HS256",
+                "use": "sig",
+            }
+        ]
+    }
 
 
 @app.post("/v1/utp/messages", status_code=202)
