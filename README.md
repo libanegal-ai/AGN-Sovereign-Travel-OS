@@ -537,6 +537,9 @@ United Kingdom
 
 Axis Ledger Lab Ltd develops and maintains the AGN 11.0 engineering baseline and project documentation. Provider relationships, standards participation, regulatory authorisation, and commercial integrations remain subject to separate agreements and evidence.
 
+- **Founder:** Liban Egal
+- **Email:** [egalliban0@gmail.com](mailto:egalliban0@gmail.com)
+
 ## Governance and Project Links
 
 - [Repository](https://github.com/libanegal-ai/AGN-Sovereign-Travel-OS)
